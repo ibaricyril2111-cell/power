@@ -1,6 +1,8 @@
 "use client"
 
 import { useEffect, useState } from "react"
+import { usePathname } from "next/navigation"
+import MobileBottomNav from "./mobile-bottom-nav"
 import Link from "next/link"
 import Image from "next/image"
 import { Menu, Search, ShoppingCart, Apple, Carrot, CupSoda, Salad, ShoppingBasket, Tag, UserRound } from "lucide-react"
@@ -23,6 +25,7 @@ const shortcuts = [
 ]
 
 export default function Header() {
+  const pathname = usePathname()
   const [cartCount, setCartCount] = useState(0)
   const [cartOpen, setCartOpen] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
@@ -102,6 +105,7 @@ export default function Header() {
           )}
         </div>
       </header>
+      {["/produits", "/jus-soupes", "/livraison"].includes(pathname ?? "") && !cartOpen && <MobileBottomNav />}
       <CartDrawer open={cartOpen} onOpenChange={setCartOpen} />
     </>
   )
