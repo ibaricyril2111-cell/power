@@ -52,7 +52,7 @@ export default function Header() {
 
   return (
     <>
-      <header className="sticky top-0 z-50 w-full border-b border-[#ffcd47]/15 bg-[#073b2d] text-white shadow-[0_10px_30px_rgba(0,0,0,.18)]">
+      <header className="sticky top-0 z-50 w-full border-b border-[#ffcd47]/15 bg-[#052e23]/95 backdrop-blur-xl text-white shadow-[0_10px_30px_rgba(0,0,0,.18)]">
         <div className="mx-auto max-w-7xl px-3 pb-3 pt-2 sm:px-6">
           <div className="grid min-w-0 grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-1 sm:gap-3">
             <div className="flex items-center">
@@ -68,9 +68,9 @@ export default function Header() {
                 {isLoggedIn ? <PowerAvatar avatarKey={avatarKey} size={32} className="border-2 border-[#ffcd47]" /> : <UserRound className="h-6 w-6" />}
                 <span className="mt-0.5 hidden sm:block">{isLoggedIn ? "Mon compte" : "Connexion"}</span>
               </Link>
-              <button type="button" onClick={() => setCartOpen(true)} className="relative flex min-h-11 min-w-11 flex-col items-center justify-center text-[10px] font-bold sm:min-w-16" aria-label="Panier">
+              <button type="button" onClick={() => { setMenuOpen(false); setCartOpen(true) }} className="relative flex rounded-2xl bg-[#ffcd47] text-[#073b2d] min-h-11 min-w-11 flex-col items-center justify-center text-[10px] font-bold sm:min-w-16" aria-label="Panier">
                 <ShoppingCart className="h-7 w-7" />
-                {cartCount > 0 && <span className="absolute right-1 top-0 flex h-5 min-w-5 items-center justify-center rounded-full bg-[#ffcd47] px-1 text-[10px] font-black text-[#073b2d]">{cartCount}</span>}
+                {cartCount > 0 && <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-white px-1 text-[10px] font-black text-[#073b2d]">{cartCount}</span>}
                 <span className="mt-0.5 hidden sm:block">Panier</span>
               </button>
             </div>
@@ -79,22 +79,22 @@ export default function Header() {
             <button type="submit" aria-label="Lancer la recherche" className="absolute left-1 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-xl text-white/80 hover:text-[#ffcd47] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#ffcd47]">
               <Search aria-hidden="true" className="h-5 w-5" />
             </button>
-            <input name="q" type="search" aria-label="Rechercher" placeholder="Rechercher un fruit, un légume, un jus, une salade..." className="h-12 w-full rounded-2xl border border-white/35 bg-[#0b4938] pl-12 pr-4 text-sm font-medium text-white outline-none placeholder:text-white/65 focus:border-[#ffcd47]" />
+            <input name="q" type="search" aria-label="Rechercher" placeholder="Rechercher un produit…" className="h-12 w-full rounded-2xl border border-white/35 bg-[#0b4938] pl-12 pr-4 text-sm font-medium text-white outline-none placeholder:text-white/65 focus:border-[#ffcd47]" />
           </form>
-          <nav className="mt-2 flex gap-2 overflow-x-auto pb-1 scrollbar-hide" aria-label="Catégories POWER">
+          <nav className="mt-2 flex gap-2 lg:justify-center overflow-x-auto pb-1 scrollbar-hide" aria-label="Catégories POWER">
             {shortcuts.map(({ label, tab, href, icon: Icon }) => href ? (
-              <Link key={label} href={href} className="flex min-w-[78px] flex-col items-center justify-center rounded-xl border border-white/20 bg-[#0b4938] px-3 py-2 text-[10px] font-bold transition hover:border-[#ffcd47] hover:text-[#ffcd47]">
-                <Icon className="mb-1 h-4 w-4" />{label}
+              <Link key={label} href={href} onClick={() => setMenuOpen(false)} className="flex shrink-0 min-h-11 gap-2 whitespace-nowrap items-center justify-center rounded-xl border border-white/20 bg-[#0b4938] px-3 py-2 text-xs font-bold transition hover:border-[#ffcd47] hover:text-[#ffcd47]">
+                <Icon className="h-4 w-4 text-[#ffcd47]" />{label}
               </Link>
             ) : (
-              <button type="button" key={label} onClick={() => openMarketplace(tab)} className="flex min-w-[78px] flex-col items-center justify-center rounded-xl border border-white/20 bg-[#0b4938] px-3 py-2 text-[10px] font-bold transition hover:border-[#ffcd47] hover:text-[#ffcd47]">
-                <Icon className="mb-1 h-4 w-4" />{label}
+              <button type="button" key={label} onClick={() => { setMenuOpen(false); openMarketplace(tab) }} className="flex shrink-0 min-h-11 gap-2 whitespace-nowrap items-center justify-center rounded-xl border border-white/20 bg-[#0b4938] px-3 py-2 text-xs font-bold transition hover:border-[#ffcd47] hover:text-[#ffcd47]">
+                <Icon className="h-4 w-4 text-[#ffcd47]" />{label}
               </button>
             ))}
           </nav>
           {menuOpen && (
             <div className="mt-2 grid grid-cols-2 gap-2 rounded-2xl border border-white/10 bg-[#052e23] p-3 text-sm font-bold shadow-2xl sm:grid-cols-4">
-              <Link href="/#marketplace" onClick={() => setMenuOpen(false)} className="rounded-xl p-3 hover:bg-white/5">Faire mes courses</Link>
+              <Link href="/produits" onClick={() => setMenuOpen(false)} className="rounded-xl p-3 hover:bg-white/5">Faire mes courses</Link>
               <Link href="/livraison" onClick={() => setMenuOpen(false)} className="rounded-xl p-3 hover:bg-white/5">Livraison & retrait</Link>
               <Link href="/professionnels" onClick={() => setMenuOpen(false)} className="rounded-xl p-3 hover:bg-white/5">Professionnels</Link>
               <Link href="/contact" onClick={() => setMenuOpen(false)} className="rounded-xl p-3 hover:bg-white/5">Le magasin</Link>
