@@ -55,7 +55,7 @@ export default function Header() {
 
   return (
     <>
-      <header className="sticky top-0 z-50 w-full border-b border-[#ffcd47]/15 bg-[#052e23]/95 backdrop-blur-xl text-white shadow-[0_10px_30px_rgba(0,0,0,.18)]">
+      <header className="sticky top-0 z-50 w-full border-b border-[#ffcd47]/15 bg-[#073b2d] text-white shadow-[0_10px_30px_rgba(0,0,0,.18)]">
         <div className="mx-auto max-w-7xl px-3 pb-3 pt-2 sm:px-6">
           <div className="grid min-w-0 grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-1 sm:gap-3">
             <div className="flex items-center">
